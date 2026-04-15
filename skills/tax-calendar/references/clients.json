@@ -1,0 +1,32 @@
+[
+  {
+    "name": "__サンプル個人（削除してください）__",
+    "type": "individual",
+    "fiscal_year_end_month": null,
+    "consumption_tax_applicable": true,
+    "has_employees": false,
+    "withholding_special_case": false,
+    "extension_months": 0,
+    "notes": "個人事業主・消費税課税事業者の例"
+  },
+  {
+    "name": "__サンプル法人（削除してください）__",
+    "type": "corporate",
+    "fiscal_year_end_month": 3,
+    "consumption_tax_applicable": true,
+    "has_employees": true,
+    "withholding_special_case": false,
+    "extension_months": 0,
+    "notes": "3月決算法人の例"
+  },
+  {
+    "name": "__サンプル法人（源泉特例・申告延長）（削除してください）__",
+    "type": "corporate",
+    "fiscal_year_end_month": 12,
+    "consumption_tax_applicable": true,
+    "has_employees": true,
+    "withholding_special_case": true,
+    "extension_months": 1,
+    "notes": "12月決算・源泉特例・申告期限延長（1ヶ月）の例。申告期限は翌年3月末日"
+  }
+]
