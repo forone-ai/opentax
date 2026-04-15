@@ -1,0 +1,111 @@
+{
+  "rules": [
+    {
+      "id": "income_tax_final",
+      "name": "所得税確定申告",
+      "applies_to": "individual",
+      "deadline_type": "fixed_annual",
+      "deadline": { "month": 3, "day": 15 },
+      "shift_if_holiday": true,
+      "description": "翌年3月15日まで（所得税法第120条）"
+    },
+    {
+      "id": "consumption_tax_individual",
+      "name": "消費税申告（個人）",
+      "applies_to": "individual",
+      "condition": "consumption_tax_applicable",
+      "deadline_type": "fixed_annual",
+      "deadline": { "month": 3, "day": 31 },
+      "shift_if_holiday": true,
+      "description": "翌年3月31日まで（消費税法第45条）"
+    },
+    {
+      "id": "corporate_tax",
+      "name": "法人税申告",
+      "applies_to": "corporate",
+      "deadline_type": "fiscal_year_offset",
+      "deadline": { "offset_months": 2, "from": "fiscal_year_end" },
+      "shift_if_holiday": true,
+      "description": "事業年度終了後2ヶ月以内（法人税法第74条）"
+    },
+    {
+      "id": "consumption_tax_corporate",
+      "name": "消費税申告（法人）",
+      "applies_to": "corporate",
+      "condition": "consumption_tax_applicable",
+      "deadline_type": "fiscal_year_offset",
+      "deadline": { "offset_months": 2, "from": "fiscal_year_end" },
+      "shift_if_holiday": true,
+      "description": "事業年度終了後2ヶ月以内（消費税法第45条）"
+    },
+    {
+      "id": "withholding_monthly",
+      "name": "源泉所得税納付",
+      "applies_to": "all",
+      "condition": "has_employees",
+      "deadline_type": "monthly_recurring",
+      "deadline": { "day": 10 },
+      "shift_if_holiday": true,
+      "description": "毎月10日（前月分）（所得税法第183条）"
+    },
+    {
+      "id": "withholding_special_jan",
+      "name": "源泉所得税納付（特例・1月）",
+      "applies_to": "all",
+      "condition": "withholding_special_case",
+      "deadline_type": "fixed_annual",
+      "deadline": { "month": 1, "day": 20 },
+      "shift_if_holiday": true,
+      "description": "7〜12月分の源泉徴収税額（特例・所得税法第216条）"
+    },
+    {
+      "id": "withholding_special_jul",
+      "name": "源泉所得税納付（特例・7月）",
+      "applies_to": "all",
+      "condition": "withholding_special_case",
+      "deadline_type": "fixed_annual",
+      "deadline": { "month": 7, "day": 10 },
+      "shift_if_holiday": true,
+      "description": "1〜6月分の源泉徴収税額（特例・所得税法第216条）"
+    },
+    {
+      "id": "resident_tax_monthly",
+      "name": "住民税特別徴収納付",
+      "applies_to": "all",
+      "condition": "has_employees",
+      "deadline_type": "monthly_recurring",
+      "deadline": { "day": 10 },
+      "shift_if_holiday": true,
+      "description": "毎月10日（前月分）（地方税法第321条の5の2）"
+    },
+    {
+      "id": "corporate_local_tax",
+      "name": "地方法人税申告",
+      "applies_to": "corporate",
+      "deadline_type": "fiscal_year_offset",
+      "deadline": { "offset_months": 2, "from": "fiscal_year_end" },
+      "shift_if_holiday": true,
+      "description": "法人税と同時申告（地方法人税法第19条）"
+    },
+    {
+      "id": "prefectural_corporate_tax",
+      "name": "法人都道府県民税・事業税申告",
+      "applies_to": "corporate",
+      "deadline_type": "fiscal_year_offset",
+      "deadline": { "offset_months": 2, "from": "fiscal_year_end" },
+      "shift_if_holiday": true,
+      "description": "法人税と同時申告（地方税法第55条）"
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2026-03-07",
+    "notes": [
+      "法人税・消費税（法人）の申告期限は事業年度終了日の翌日から2ヶ月以内",
+      "申告期限延長申請済みの法人は clients.json の extension_months フィールドで管理（例: 1 = 1ヶ月延長）",
+      "源泉所得税の特例（年2回）は withholding_special_case=true の顧問先に適用",
+      "毎月の源泉所得税・住民税は has_employees=true の顧問先に適用",
+      "地方法人税・法人都道府県民税は法人税と同時のため、月次ビューでは法人税にまとめて表示可"
+    ]
+  }
+}
